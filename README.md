@@ -4,7 +4,7 @@
 
 [![웹·앱·게임·영상 여섯 프로젝트 미리보기](video/pictures/portfolio_intro_1920x1080.png)](https://ungjo.github.io/Portfolio/)
 
-**[▶ 영상 재생](https://ungjo.github.io/Portfolio/)** · [원본 MP4 다운로드](https://github.com/ungjo/Portfolio/releases/download/v1.0.0/introduce_portfolio.mp4) · MP4 · 7분 56초 · 1920 × 1080 · 324 MB
+**[▶ 영상 재생](https://ungjo.github.io/Portfolio/)** · [원본 MP4 다운로드](https://github.com/ungjo/Portfolio/releases/latest/download/introduce_portfolio.mp4) · MP4 · 7분 56초 · 1920 × 1080
 
 ## 영상 목차
 
