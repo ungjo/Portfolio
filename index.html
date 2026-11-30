@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>포트폴리오 영상 · ungjo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #211f1b; background: #f7f5ef; font-family: "Malgun Gothic", system-ui, sans-serif; }
+    main { width: min(100% - 32px, 1060px); margin: 32px auto 64px; }
+    header, .details { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.05em; margin: 0; }
+    a { color: #8b3718; text-underline-offset: .25em; }
+    video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #151413; border-radius: 10px; margin: 16px 0 8px; }
+    .details { font-size: .875rem; color: #57534c; }
+    h2 { margin: 30px 0 10px; font-size: 1.25rem; }
+    ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid #d9d5cd; }
+    li a { display: flex; align-items: baseline; gap: 16px; padding: 11px 10px; text-decoration: none; color: inherit; border-bottom: 1px solid #d9d5cd; }
+    li a:hover, li a:focus-visible { background: #f0ece2; }
+    li a[aria-current="true"] { color: #913b18; background: #f1eadf; }
+    time { font-family: ui-monospace, monospace; color: #79523c; }
+    small { margin-left: auto; color: #625c53; }
+    button { cursor: pointer; color: #793319; background: #fff; border: 1px solid #c4af9c; padding: 7px 12px; border-radius: 5px; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>포트폴리오 영상</h1><a href="https://github.com/ungjo/Portfolio">GitHub 저장소</a></header>
+    <video id="film" controls playsinline preload="metadata" poster="video/pictures/portfolio_intro_1920x1080.png" aria-label="여섯 프로젝트 소개 영상" src="https://github.com/ungjo/Portfolio/releases/download/v1.0.0/introduce_portfolio.mp4"></video>
+    <div class="details">
+      <span>7분 56초 · 1920 × 1080</span>
+      <button id="sound" type="button" hidden>소리 켜기</button>
+      <a href="https://github.com/ungjo/Portfolio/releases/download/v1.0.0/introduce_portfolio.mp4">원본 MP4 다운로드</a>
+    </div>
+    <p id="error" role="status" hidden>영상을 불러오지 못했어요. 위의 원본 MP4 링크로 보실 수 있어요.</p>
+    <nav aria-labelledby="chapters"><h2 id="chapters">영상 목차</h2>
+      <ol>
+        <li><a href="#t=0"><time>00:00</time><span>포트폴리오 소개</span></a></li>
+        <li><a href="#t=5"><time>00:05</time><span>OTT덕후</span><small>웹사이트</small></a></li>
+        <li><a href="#t=94"><time>01:34</time><span>렌즈 품질검사</span><small>PC 프로그램</small></a></li>
+        <li><a href="#t=151"><time>02:31</time><span>꼬마 시장 Android 앱</span><small>모바일 앱</small></a></li>
+        <li><a href="#t=208"><time>03:28</time><span>아일랜드 로얄</span><small>게임</small></a></li>
+        <li><a href="#t=302"><time>05:02</time><span>린든마을</span><small>게임</small></a></li>
+        <li><a href="#t=427"><time>07:07</time><span>꽃에게서 답장이 왔다</span><small>영상</small></a></li>
+      </ol>
+    </nav>
+  </main>
+  <script>
+    const film = document.querySelector("#film");
+    const sound = document.querySelector("#sound");
+    const links = Array.from(document.querySelectorAll("nav a"));
+    const seconds = hash => Number(hash.replace(/^#t=/, "")) || 0;
+    async function start() {
+      try { await film.play(); }
+      catch (err) {
+        if (err.name === "NotAllowedError" && !film.muted) {
+          film.muted = true;
+          try { await film.play(); } catch { /* Native controls remain available. */ }
+        }
+      }
+    }
+    function playChapter() {
+      if (film.readyState < 1) return;
+      film.currentTime = Math.min(film.duration, Math.max(0, seconds(location.hash)));
+      start();
+    }
+    links.forEach(link => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash === link.hash) playChapter();
+      else location.hash = link.hash;
+      film.scrollIntoView({block: "nearest"});
+    }));
+    film.addEventListener("loadedmetadata", playChapter, {once: true});
+    if (film.readyState >= 1) playChapter();
+    window.addEventListener("hashchange", playChapter);
+    film.addEventListener("timeupdate", () => {
+      const active = links.filter(link => seconds(link.hash) <= film.currentTime).pop();
+      links.forEach(link => link.setAttribute("aria-current", String(link === active)));
+    });
+    sound.addEventListener("click", () => { film.muted = false; start(); });
+    film.addEventListener("volumechange", () => { sound.hidden = !film.muted; });
+    film.addEventListener("error", () => { document.querySelector("#error").hidden = false; });
+  </script>
+</body>
+</html>
