@@ -2,9 +2,9 @@
 
 영화 리뷰를 쓰는 웹사이트부터 렌즈의 불량 여부를 판정하는 PC 프로그램까지, 개발하고 제작한 여섯 작품을 모았습니다. 소개 영상에서는 웹사이트와 앱의 작동 화면, 두 게임의 플레이 장면, 단편 애니메이션을 차례로 볼 수 있습니다.
 
-[![웹·앱·게임·영상 여섯 프로젝트 미리보기](video/pictures/portfolio_intro_1920x1080.png)](https://github.com/ungjo/Portfolio/releases)
+[![웹·앱·게임·영상 여섯 프로젝트 미리보기](video/pictures/portfolio_intro_1920x1080.png)](https://github.com/ungjo/Portfolio/releases/download/v1.0.0/introduce_portfolio.mp4)
 
-**[포트폴리오 영상 릴리스](https://github.com/ungjo/Portfolio/releases)** · MP4 · 7분 56초 · 1920 × 1080 · 324 MB
+**[포트폴리오 소개 영상 다운로드](https://github.com/ungjo/Portfolio/releases/download/v1.0.0/introduce_portfolio.mp4)** · MP4 · 7분 56초 · 1920 × 1080 · 324 MB
 
 ## 프로젝트
 
